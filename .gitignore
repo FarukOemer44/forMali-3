@@ -1,0 +1,10 @@
+# the original saved gift pages the artwork was taken from — local only
+_archiv/
+
+# source photos and stickers: already embedded inside index.html,
+# kept off the public repo on purpose
+bilder/
+sticker/
+
+# local working copy of the page (index.html is the published one)
+For Mali.html
