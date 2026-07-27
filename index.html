@@ -300,10 +300,10 @@ h2{font-size:clamp(28px,7vw,38px);margin-bottom:8px}
 /* the scattered ones — a layer behind the content, down the margins */
 #scatter{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 #page > section, #page > .map-sec{position:relative;z-index:1}
-.scrap{position:absolute;pointer-events:none;opacity:.5;
-  filter:drop-shadow(0 6px 14px rgba(29,61,84,.18)) saturate(.9)}
-/* on a phone there is no side margin, so they hang off the edges instead */
-@media (max-width:760px){ .scrap{opacity:.3} }
+.scrap{position:absolute;pointer-events:none;opacity:.92;
+  filter:drop-shadow(0 7px 16px rgba(29,61,84,.24))}
+/* on a phone there is no side margin, so they tuck in at the edges instead */
+@media (max-width:760px){ .scrap{opacity:.8} }
 #petals{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
 .petal{position:absolute;top:-12%;will-change:transform;opacity:.72}
 @keyframes fall{to{transform:translate3d(var(--dx),115vh,0) rotate(var(--rot))}}
@@ -1194,9 +1194,9 @@ function scatterStickers() {
     im.src = src[i % src.length];
     im.alt = ""; im.draggable = false; im.loading = "lazy";
     const left = i % 2 === 0;
-    const size = narrow ? 46 + rnd() * 26 : 64 + rnd() * 46;
-    /* negative inset on phones = peeking in from off-screen */
-    const inset = narrow ? -9 - rnd() * 5 : 1.5 + rnd() * 5;
+    const size = narrow ? 58 + rnd() * 30 : 78 + rnd() * 52;
+    /* on a phone they sit just inside the edge, behind the cards */
+    const inset = narrow ? -3 - rnd() * 4 : 0.5 + rnd() * 5;
     im.style.cssText =
       `top:${(3.5 + i * (93 / SLOTS) + rnd() * 2).toFixed(2)}%;` +
       (left ? `left:${inset.toFixed(2)}%;` : `right:${inset.toFixed(2)}%;`) +
